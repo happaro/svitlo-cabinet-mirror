@@ -1,0 +1,46 @@
+name: Fetch cabinet schedule
+
+on:
+  schedule:
+    # Off the top of the hour, when GitHub's scheduler is busiest.
+    - cron: "3,13,23,33,43,53 * * * *"
+  workflow_dispatch:
+
+# One run at a time: a slow site must not pile runs up.
+concurrency:
+  group: fetch
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the cabinet
+        env:
+          ESVITLO_LOGIN: ${{ secrets.ESVITLO_LOGIN }}
+          ESVITLO_PASSWORD: ${{ secrets.ESVITLO_PASSWORD }}
+        run: |
+          status=0
+          python3 fetch.py data/cabinet.json || status=$?
+          if [ "$status" -eq 75 ]; then
+            echo "::warning::e-svitlo did not answer; the last copy stays"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: Commit when the file changed
+        run: |
+          if [ -z "$(git status --porcelain -- data/cabinet.json)" ]; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/cabinet.json
+          git commit -m "Update the cabinet schedule"
+          git push
