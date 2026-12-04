@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-03T17:14:01Z",
+  "fetchedAt": "2026-12-04T09:11:42Z",
   "data": {
     "cherga_n": "4.2",
-    "date_today": "03.12.2026",
+    "date_today": "04.12.2026",
     "no_data": false,
     "lst_time_disc": [
       {
@@ -10,13 +10,13 @@
         "end_time": "14:00"
       },
       {
-        "start_time": "16:00",
+        "start_time": "18:00",
         "end_time": "20:00"
       }
     ],
     "dict_tom": {
       "cherga_n": "4.2",
-      "date_today": "04.12.2026",
+      "date_today": "05.12.2026",
       "no_data": true,
       "lst_time_disc": []
     }
