@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T08:17:20Z",
+  "fetchedAt": "2026-12-05T17:15:57Z",
   "data": {
     "cherga_n": "4.2",
     "date_today": "05.12.2026",
@@ -8,6 +8,10 @@
       {
         "start_time": "12:00",
         "end_time": "14:00"
+      },
+      {
+        "start_time": "18:00",
+        "end_time": "19:00"
       }
     ],
     "dict_tom": {
