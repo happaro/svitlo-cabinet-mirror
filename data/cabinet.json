@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-08T01:07:09Z",
+  "fetchedAt": "2026-12-08T11:49:34Z",
   "data": {
     "cherga_n": "4.2",
     "date_today": "08.12.2026",
     "no_data": false,
     "lst_time_disc": [
       {
-        "start_time": "08:00",
+        "start_time": "07:30",
         "end_time": "10:00"
       },
       {
