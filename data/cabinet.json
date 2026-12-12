@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-11T20:10:52Z",
+  "fetchedAt": "2026-12-12T10:30:40Z",
   "data": {
     "cherga_n": "4.2",
-    "date_today": "11.12.2026",
+    "date_today": "12.12.2026",
     "no_data": false,
     "lst_time_disc": [
       {
-        "start_time": "08:00",
+        "start_time": "07:30",
         "end_time": "10:00"
       },
       {
@@ -14,13 +14,13 @@
         "end_time": "16:00"
       },
       {
-        "start_time": "18:00",
-        "end_time": "21:00"
+        "start_time": "20:00",
+        "end_time": "22:00"
       }
     ],
     "dict_tom": {
       "cherga_n": "4.2",
-      "date_today": "12.12.2026",
+      "date_today": "13.12.2026",
       "no_data": true,
       "lst_time_disc": []
     }
