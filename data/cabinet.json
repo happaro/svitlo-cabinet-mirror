@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16T08:59:51Z",
+  "fetchedAt": "2026-12-16T19:18:21Z",
   "data": {
     "cherga_n": "4.2",
     "date_today": "16.12.2026",
@@ -14,7 +14,7 @@
         "end_time": "18:00"
       },
       {
-        "start_time": "22:00",
+        "start_time": "20:00",
         "end_time": "23:59"
       }
     ],
