@@ -145,14 +145,41 @@ def shape(value, key=None, depth=0):
     return type(value).__name__
 
 
-def published(answer):
-    """The file's content without its time stamp."""
+def is_queue(value):
+    return isinstance(value, str) and re.fullmatch(r"\d{1,2}\.\d{1,2}", value) is not None
+
+
+def published(answer, known_queue=None):
+    """The file's content without its time stamp. `known_queue` is the
+    account's queue from the last file, for an answer that names none."""
     today = answer.get("data")
     queue = today.get("cherga_n") if isinstance(today, dict) else None
-    if not isinstance(queue, str) or not re.fullmatch(r"\d{1,2}\.\d{1,2}", queue):
-        # Without a session the site answers «графіки не застосовуються».
-        raise Refused("the cabinet gave no schedule: " + shape(answer))
-    return {"data": day(today, with_tomorrow=True)}
+    if is_queue(queue):
+        return {"queue": queue, "data": day(today, with_tomorrow=True)}
+    # An address VOE has put on emergency outages has no queue: the answer
+    # keeps its day, but the list of the address's queues is empty. The
+    # queue's schedule does not hold there; the apps say so.
+    if isinstance(today, dict) and today.get("gpv_queue_list") == [] and today.get("date_today"):
+        return {
+            "queue": known_queue,
+            "data": {"date_today": today.get("date_today"), "no_data": True, "gpv_queue_list": []},
+        }
+    raise Refused("the cabinet gave no schedule: " + shape(answer))
+
+
+def last_queue(path):
+    """The queue the last file names, if any."""
+    try:
+        with open(path, encoding="utf-8") as file:
+            old = json.load(file)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(old, dict):
+        return None
+    queue = old.get("queue")
+    if not is_queue(queue) and isinstance(old.get("data"), dict):
+        queue = old["data"].get("cherga_n")
+    return queue if is_queue(queue) else None
 
 
 def is_due(path, content, now):
@@ -174,7 +201,7 @@ def main():
         return fail("set ESVITLO_LOGIN and ESVITLO_PASSWORD in the environment")
 
     try:
-        content = published(read_cabinet(login, password))
+        content = published(read_cabinet(login, password), known_queue=last_queue(path))
     except Blocked:
         return fail("e-svitlo asks for a Cloudflare browser check; it is not worked around")
     except Refused as error:
@@ -185,7 +212,10 @@ def main():
 
     now = datetime.now(timezone.utc).replace(microsecond=0)
     today = content["data"]
-    summary = "queue %s, %s: %d outages" % (today["cherga_n"], today["date_today"], len(today["lst_time_disc"]))
+    if "cherga_n" in today:
+        summary = "queue %s, %s: %d outages" % (today["cherga_n"], today["date_today"], len(today["lst_time_disc"]))
+    else:
+        summary = "queue %s, %s: no queue at this address (emergency outages)" % (content["queue"], today["date_today"])
     if not is_due(path, content, now):
         print("unchanged (%s)" % summary)
         return 0

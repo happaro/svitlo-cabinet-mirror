@@ -18,6 +18,7 @@ https://raw.githubusercontent.com/happaro/svitlo-cabinet-mirror/main/data/cabine
 ```json
 {
   "fetchedAt": "2026-11-30T12:03:41Z",
+  "queue": "4.2",
   "data": {
     "cherga_n": "4.2",
     "date_today": "30.11.2026",
@@ -30,7 +31,22 @@ https://raw.githubusercontent.com/happaro/svitlo-cabinet-mirror/main/data/cabine
 
 `data` keeps the cabinet's own field names: the queue (`cherga_n`), the day
 (`date_today`, Europe/Kyiv), the outage ranges, and tomorrow as `dict_tom`.
-A day with `no_data` is not published yet. `fetchedAt` is UTC.
+A day with `no_data` is not published yet. `fetchedAt` is UTC. `queue` is the
+account's queue as the cabinet last named it.
+
+When VOE puts the address on emergency outages («графіки погодинного
+відключення не діють… застосувати за Вашою адресою графіки аварійного
+відключення»), the cabinet names no queue for it: `gpv_queue_list` is empty
+and `cherga_n` is gone. The file then says so, and `queue` keeps the last
+queue it named, so the apps know whose hours no longer hold:
+
+```json
+{
+  "fetchedAt": "2026-12-18T13:00:00Z",
+  "queue": "4.2",
+  "data": {"date_today": "18.12.2026", "no_data": true, "gpv_queue_list": []}
+}
+```
 
 It holds one queue only: the cabinet shows nothing but the signed-in
 account's own queue. The file is committed when the schedule changes, and
@@ -57,5 +73,7 @@ python3 fetch.py data/cabinet.json
 
 - The site did not answer (it is often down for hours): the run passes with a
   warning and the last copy stays.
-- A wrong login, an account without a schedule, or a Cloudflare browser check:
-  the run fails and says which. A browser check is never worked around.
+- A wrong login, an answer the script does not know, or a Cloudflare browser
+  check: the run fails and says which, with the answer's field names and
+  types (never an address or a name) in the log. A browser check is never
+  worked around.
