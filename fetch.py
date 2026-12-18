@@ -127,13 +127,31 @@ def day(payload, with_tomorrow):
     return kept
 
 
+# Fields whose values say what the cabinet means; everything else is shown
+# by name and type only, so the public log never carries an address or a name.
+TELLING = {"cherga_n", "no_data", "date_today", "err", "error", "message", "msg", "status", "text", "info", "notice"}
+
+
+def shape(value, key=None, depth=0):
+    """The answer's structure, for the log when it holds no schedule."""
+    if isinstance(value, dict):
+        if depth > 3:
+            return "{...}"
+        return "{" + ", ".join("%s: %s" % (k, shape(v, k, depth + 1)) for k, v in value.items()) + "}"
+    if isinstance(value, list):
+        return "[%d x %s]" % (len(value), shape(value[0], key, depth + 1) if value else "-")
+    if key in TELLING and (value is None or isinstance(value, (bool, int, float)) or len(str(value)) <= 200):
+        return json.dumps(value, ensure_ascii=False)
+    return type(value).__name__
+
+
 def published(answer):
     """The file's content without its time stamp."""
     today = answer.get("data")
     queue = today.get("cherga_n") if isinstance(today, dict) else None
     if not isinstance(queue, str) or not re.fullmatch(r"\d{1,2}\.\d{1,2}", queue):
         # Without a session the site answers «графіки не застосовуються».
-        raise Refused("the cabinet gave no schedule")
+        raise Refused("the cabinet gave no schedule: " + shape(answer))
     return {"data": day(today, with_tomorrow=True)}
 
 
