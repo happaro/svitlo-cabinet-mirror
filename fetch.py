@@ -129,7 +129,7 @@ def day(payload, with_tomorrow):
 
 # Fields whose values say what the cabinet means; everything else is shown
 # by name and type only, so the public log never carries an address or a name.
-TELLING = {"cherga_n", "no_data", "date_today", "err", "error", "message", "msg", "status", "text", "info", "notice"}
+TELLING = {"cherga_n", "no_data", "date_today", "err", "error", "message", "msg", "status", "text", "info", "notice", "text_show", "text_dod", "filia_name", "last_update"}
 
 
 def shape(value, key=None, depth=0):
@@ -140,7 +140,7 @@ def shape(value, key=None, depth=0):
         return "{" + ", ".join("%s: %s" % (k, shape(v, k, depth + 1)) for k, v in value.items()) + "}"
     if isinstance(value, list):
         return "[%d x %s]" % (len(value), shape(value[0], key, depth + 1) if value else "-")
-    if key in TELLING and (value is None or isinstance(value, (bool, int, float)) or len(str(value)) <= 200):
+    if key in TELLING and (value is None or isinstance(value, (bool, int, float)) or len(str(value)) <= 1500):
         return json.dumps(value, ensure_ascii=False)
     return type(value).__name__
 
