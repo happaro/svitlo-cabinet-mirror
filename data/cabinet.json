@@ -1,9 +1,21 @@
 {
-  "fetchedAt": "2026-12-27T20:35:48Z",
+  "fetchedAt": "2026-12-28T00:12:59Z",
   "queue": "4.2",
   "data": {
-    "date_today": "27.12.2026",
-    "no_data": true,
-    "gpv_queue_list": []
+    "cherga_n": "4.2",
+    "date_today": "28.12.2026",
+    "no_data": false,
+    "lst_time_disc": [
+      {
+        "start_time": "14:00",
+        "end_time": "16:00"
+      }
+    ],
+    "dict_tom": {
+      "cherga_n": "4.2",
+      "date_today": "29.12.2026",
+      "no_data": true,
+      "lst_time_disc": []
+    }
   }
 }
