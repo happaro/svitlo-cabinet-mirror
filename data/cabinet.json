@@ -1,19 +1,19 @@
 {
-  "fetchedAt": "2026-12-28T16:50:26Z",
+  "fetchedAt": "2026-12-29T00:48:42Z",
   "queue": "4.2",
   "data": {
     "cherga_n": "4.2",
-    "date_today": "28.12.2026",
+    "date_today": "29.12.2026",
     "no_data": false,
     "lst_time_disc": [
       {
-        "start_time": "14:00",
-        "end_time": "16:00"
+        "start_time": "08:00",
+        "end_time": "10:00"
       }
     ],
     "dict_tom": {
       "cherga_n": "4.2",
-      "date_today": "29.12.2026",
+      "date_today": "30.12.2026",
       "no_data": true,
       "lst_time_disc": []
     }
